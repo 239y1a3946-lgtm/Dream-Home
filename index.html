@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamHome Builders – Design, Build & Decorate Your Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#b8860b;--p2:#d4a62a;--s:#1c2a39;--bg:#faf8f4;--card:#fff;--txt:#2a2f36;--mut:#6b7280;--line:#e8e3d9}
+[data-theme="navy"]{--p:#1d4ed8;--p2:#3b82f6;--s:#0f1f3d;--bg:#f5f8ff;--line:#dbe4f7}
+[data-theme="emerald"]{--p:#0f766e;--p2:#14b8a6;--s:#12332f;--bg:#f3faf8;--line:#d3ebe6}
+[data-theme="terracotta"]{--p:#c2410c;--p2:#ea580c;--s:#3b1d12;--bg:#fff7f2;--line:#f1ddd2}
+[data-theme="dark"]{--p:#d4a62a;--p2:#f0c84a;--s:#0b0f14;--bg:#12171e;--card:#1b222c;--txt:#eceff3;--mut:#9aa4b2;--line:#2a323d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,Segoe UI,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;transition:background .3s}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.2}
+img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,var(--line),var(--bg))}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+/* top bar + nav */
+.top{background:var(--s);color:#cfd6df;font-size:.8rem;padding:7px 0}
+.top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+nav{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--s)}
+[data-theme="dark"] .logo{color:#fff}
+.logo span{color:var(--p)}
+.links{display:flex;gap:26px;font-size:.9rem;font-weight:500}
+.links a:hover{color:var(--p)}
+.right{display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:6px}
+.dots button{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.btn{display:inline-block;background:var(--p);color:#fff;padding:12px 28px;border-radius:6px;font-weight:500;font-size:.9rem;border:0;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--p2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--txt)}
+/* hero */
+.hero{position:relative;height:88vh;min-height:560px;color:#fff;display:flex;align-items:center}
+.hero>img{position:absolute;inset:0;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,18,28,.88),rgba(10,18,28,.25));z-index:-1}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4.2rem);max-width:700px;margin-bottom:16px}
+.hero p{max-width:540px;font-weight:300;font-size:1.1rem;margin-bottom:28px;opacity:.92}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.search{background:var(--card);color:var(--txt);border-radius:10px;padding:14px;margin-top:38px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;max-width:860px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.search select,.search input{padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--txt);font-family:inherit}
+/* stats */
+.stats{background:var(--s);color:#fff;padding:34px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:16px}
+.stats b{font-family:'Playfair Display';font-size:2.3rem;color:var(--p2);display:block}
+section{padding:80px 0}
+.alt{background:var(--card)}
+.head{text-align:center;margin-bottom:44px}
+.head small{color:var(--p);letter-spacing:3px;font-weight:600;font-size:.78rem}
+.head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--s);margin:8px 0}
+[data-theme="dark"] .head h2{color:#fff}
+.head p{color:var(--mut);max-width:600px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.ph{height:230px;overflow:hidden;position:relative}
+.ph img{transition:transform .6s}
+.card:hover .ph img{transform:scale(1.08)}
+.badge{position:absolute;top:12px;left:12px;background:var(--p);color:#fff;font-size:.72rem;padding:4px 12px;border-radius:20px;z-index:2}
+.cb{padding:18px 20px}
+.cb h3{font-size:1.2rem;color:var(--s);margin-bottom:4px}
+[data-theme="dark"] .cb h3{color:#fff}
+.cb p{color:var(--mut);font-size:.88rem}
+.specs{display:flex;gap:16px;font-size:.82rem;color:var(--mut);margin:12px 0;padding-top:12px;border-top:1px solid var(--line)}
+.price{font-weight:600;color:var(--p);font-size:1.15rem}
+.pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+.pills button{padding:9px 22px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-family:inherit;font-size:.88rem}
+.pills button.on{background:var(--p);color:#fff;border-color:var(--p)}
+/* services */
+.svc .ph{height:190px}
+.svc .ic{position:absolute;bottom:-22px;right:18px;width:48px;height:48px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:1.3rem;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+/* gallery */
+.gal{columns:3 260px;column-gap:16px}
+.gal figure{break-inside:avoid;margin-bottom:16px;border-radius:10px;overflow:hidden;position:relative;cursor:zoom-in}
+.gal img{height:auto;transition:.5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;color:#fff;font-size:.85rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:99;cursor:zoom-out}
+#lb img{max-width:90%;max-height:88vh;width:auto;height:auto;border-radius:8px}
+/* paint */
+.paint{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.view{position:relative;height:420px;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.2)}
+.view .tint{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;transition:background .4s}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.sw button{aspect-ratio:1;border-radius:10px;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 3px 8px rgba(0,0,0,.12);cursor:pointer;font-size:.65rem;font-family:inherit}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.step i{width:70px;height:70px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font-style:normal;font-size:1.7rem}
+/* builders */
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+.tools input,.tools select{padding:12px 18px;border:1px solid var(--line);border-radius:8px;min-width:210px;background:var(--card);color:var(--txt);font-family:inherit}
+.bld .ph{height:180px}
+.who{display:flex;align-items:center;gap:12px;margin-top:-44px;position:relative;z-index:3;padding:0 20px}
+.who .av{width:70px;height:70px;border-radius:50%;overflow:hidden;border:4px solid var(--card);flex:none}
+.stars{color:#f59e0b;font-size:.9rem}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:.72rem;margin:4px 4px 0 0;color:var(--mut)}
+/* testimonials */
+.test .cb p{font-style:italic;margin-bottom:14px}
+.test .who{margin:0;padding:0}
+.test .av{width:52px;height:52px}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:14px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.15)}
+.contact .pic{min-height:420px;position:relative}
+.contact form{background:var(--card);padding:36px;display:grid;gap:12px}
+.contact input,.contact select,.contact textarea{padding:12px;border:1px solid var(--line);border-radius:6px;font-family:inherit;background:var(--bg);color:var(--txt)}
+footer{background:var(--s);color:#b8c1cc;padding:50px 0 20px;font-size:.88rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin-bottom:12px}
+footer a{display:block;margin-bottom:6px}
+footer .copy{text-align:center;border-top:1px solid #ffffff22;margin-top:30px;padding-top:16px}
+.logo.f{color:#fff}
+@media(max-width:900px){
+ .links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--card);flex-direction:column;padding:20px;gap:14px}
+ .links.open{display:flex}.burger{display:block}
+ .search{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}
+ .paint,.contact,footer .wrap{grid-template-columns:1fr}.dots{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span>📞 +91 98765 43210 &nbsp;|&nbsp; ✉️ info@dreamhomebuilders.in</span><span>Mon–Sat: 9:00 AM – 7:00 PM</span></div></div>
+
+<nav><div class="wrap">
+  <a href="#" class="logo">Dream<span>Home</span></a>
+  <div class="links" id="links">
+    <a href="#models">House Models</a><a href="#services">Services</a><a href="#gallery">Gallery</a>
+    <a href="#paint">Paint Studio</a><a href="#builders">Constructors</a><a href="#contact">Contact</a>
+  </div>
+  <div class="right">
+    <div class="dots" title="Colour theme">
+      <button style="background:#b8860b" onclick="setTheme('')"></button>
+      <button style="background:#1d4ed8" onclick="setTheme('navy')"></button>
+      <button style="background:#0f766e" onclick="setTheme('emerald')"></button>
+      <button style="background:#c2410c" onclick="setTheme('terracotta')"></button>
+      <button style="background:#12171e" onclick="setTheme('dark')"></button>
+    </div>
+    <a href="#contact" class="btn">Free Quote</a>
+    <button class="burger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <img data-img="hero" alt="Luxury modern house exterior">
+  <div class="wrap">
+    <h1>We Build the Home You Have Always Imagined</h1>
+    <p>From architecture and interiors to gardens, painting, electrical wiring and water connections – one trusted partner for your entire home.</p>
+    <div class="cta"><a href="#models" class="btn">Explore Models</a><a href="#builders" class="btn ghost">Find a Constructor</a></div>
+    <div class="search">
+      <select id="hsType"><option value="all">House type</option><option value="villa">Villa</option><option value="modern">Modern</option><option value="cottage">Cottage</option><option value="duplex">Duplex</option></select>
+      <select id="hsBed"><option value="0">Bedrooms</option><option>2</option><option>3</option><option>4</option></select>
+      <select id="hsSpec"><option value="">Service needed</option><option>Construction</option><option>Interior</option><option>Exterior</option><option>Garden</option><option>Painting</option><option>Wiring</option><option>Water</option></select>
+      <input id="hsCity" placeholder="City">
+      <button class="btn" onclick="heroSearch()">Search</button>
+    </div>
+  </div>
+</header>
+
+<div class="stats"><div class="wrap">
+  <div><b>1,200+</b>Homes Built</div><div><b>25+</b>Years Experience</div><div><b>350+</b>Verified Constructors</div><div><b>98%</b>Happy Clients</div>
+</div></div>
+
+<section id="models"><div class="wrap">
+  <div class="head"><small>HOUSE MODELS</small><h2>Choose Your Perfect Design</h2><p>Ready-to-build designs with full interior and exterior packages.</p></div>
+  <div class="pills" id="pills"></div>
+  <div class="grid" id="modelGrid"></div>
+</div></section>
+
+<section id="services" class="alt"><div class="wrap">
+  <div class="head"><small>OUR SERVICES</small><h2>Everything Your Home Needs</h2><p>Skilled professionals for every stage of construction and decoration.</p></div>
+  <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="head"><small>PROJECT GALLERY</small><h2>Interior, Exterior & Garden Inspiration</h2><p>Click any photo to view it larger.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="paint" class="alt"><div class="wrap">
+  <div class="head"><small>PAINT STUDIO</small><h2>Try Colours Before You Paint</h2><p>Pick a shade and preview it on the house.</p></div>
+  <div class="paint">
+    <div class="view"><img data-img="paint" alt="House for colour preview"><div class="tint" id="tint" style="background:#f4e3c1"></div></div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:6px" id="cname">Warm Cream</h3>
+      <p style="color:var(--mut)">Choose from our most popular exterior and interior shades. Our painters provide weather-proof coating with a 5-year warranty.</p>
+      <div class="sw" id="sw"></div>
+      <a href="#contact" class="btn" style="margin-top:22px">Book Painting Service</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><small>HOW IT WORKS</small><h2>Simple 4-Step Process</h2></div>
+  <div class="steps">
+    <div class="step"><i>📐</i><h3>Plan & Design</h3><p style="color:var(--mut)">Choose a model and customise.</p></div>
+    <div class="step"><i>🤝</i><h3>Select Constructor</h3><p style="color:var(--mut)">Compare verified professionals.</p></div>
+    <div class="step"><i>🏗️</i><h3>Build</h3><p style="color:var(--mut)">Construction, wiring, plumbing and water.</p></div>
+    <div class="step"><i>🔑</i><h3>Handover</h3><p style="color:var(--mut)">Paint, garden and move in.</p></div>
+  </div>
+</div></section>
+
+<section id="builders" class="alt"><div class="wrap">
+  <div class="head"><small>FIND CONSTRUCTORS</small><h2>Search Trusted Builders & Contractors</h2><p>Filter by city, speciality and rating.</p></div>
+  <div class="tools">
+    <input id="q" placeholder="🔍 Search name or city" oninput="renderB()">
+    <select id="sp" onchange="renderB()"><option value="">All specialities</option><option>Construction</option><option>Interior</option><option>Exterior</option><option>Garden</option><option>Painting</option><option>Wiring</option><option>Water</option></select>
+    <select id="so" onchange="renderB()"><option value="r">Top rated</option><option value="y">Most experienced</option></select>
+  </div>
+  <div class="grid" id="bGrid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><small>TESTIMONIALS</small><h2>What Our Clients Say</h2></div>
+  <div class="grid test" id="tGrid"></div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+  <div class="contact">
+    <div class="pic"><img data-img="contact" alt="Beautiful home" style="position:absolute;inset:0"></div>
+    <form onsubmit="event.preventDefault();this.querySelector('p').textContent='✅ Thank you! Our team will call you within 24 hours.';this.reset()">
+      <h2 style="color:var(--s)">Get a Free Quote</h2>
+      <input required placeholder="Full name"><input required type="tel" placeholder="Phone number"><input type="email" placeholder="Email">
+      <select><option>Full house construction</option><option>Interior design</option><option>Exterior & elevation</option><option>Garden & landscape</option><option>Painting</option><option>Electrical wiring</option><option>Water connection</option></select>
+      <textarea rows="3" placeholder="Tell us about your project, budget and location"></textarea>
+      <button class="btn">Submit Request</button><p style="color:var(--p);font-weight:500"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo f">Dream<span>Home</span></div><p style="margin-top:10px">Complete home construction, interior, exterior, garden, painting, wiring and water solutions.</p></div>
+  <div><h4>Company</h4><a href="#models">House Models</a><a href="#gallery">Gallery</a><a href="#builders">Constructors</a></div>
+  <div><h4>Services</h4><a href="#services">Construction</a><a href="#services">Interior</a><a href="#services">Wiring & Water</a></div>
+  <div><h4>Contact</h4><a>+91 98765 43210</a><a>info@dreamhomebuilders.in</a><a>Kadapa, Andhra Pradesh</a></div>
+</div><div class="wrap copy" style="display:block">© 2026 DreamHome Builders. All rights reserved.</div></footer>
+
+<div id="lb" onclick="this.style.display='none'"><img id="lbi" alt=""></div>
+
+<script>
+/* ============ IMAGES — direct hyperlinks (Unsplash CDN) ============
+   Every picture is a normal web link. To use your own photo, just replace any
+   link in the lists below with your own image URL (https://...) or a local file. */
+const U=id=>w=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const HOUSES=['1564013799919-ab600027ffc6','1600585154340-be6161a56a0c','1570129477492-45c003edd2be','1512917774080-9991f1c4c750','1613490493576-7fde63acd811','1572120360610-d971b9d7767c'];
+const POOL={
+ 'mansion,house':HOUSES,'house':HOUSES,'house,exterior':HOUSES,'house,facade':HOUSES,'villa':HOUSES,
+ 'modernhouse':['1600585154340-be6161a56a0c','1613490493576-7fde63acd811','1600596542815-ffad4c1539a9'],
+ 'cottage':['1518780664697-55e3ad937233','1480074568708-e7b720bb3f09'],
+ 'duplex':['1572120360610-d971b9d7767c','1570129477492-45c003edd2be'],
+ 'mansion':['1512917774080-9991f1c4c750','1613977257363-707ba9348227'],
+ 'architecture':['1600585154340-be6161a56a0c','1564013799919-ab600027ffc6'],
+ 'livingroom':['1502672260266-1c1ef2d93688','1493809842364-78817add7ffb','1505691938895-1758d7feb511'],
+ 'interior':['1522708323590-d24dbb6b0267','1560448204-e02f11c3d0e2','1484154218962-a197022b5858'],
+ 'kitchen':['1556911220-bff31c812dba','1484154218962-a197022b5858'],
+ 'bedroom':['1540518614846-7eded433c457','1505693416388-ac5ce068fe85'],
+ 'bathroom':['1552321554-5fefe8c9ef14','1584622650111-993a426fbf0a'],
+ 'garden':['1416879595882-3373a0480b5b','1585320806297-9794b3e4eeae'],
+ 'terrace':['1558904541-efa843a96f01','1416879595882-3373a0480b5b'],
+ 'swimmingpool':['1600596542815-ffad4c1539a9','1572120360610-d971b9d7767c'],
+ 'staircase':['1600607687939-ce8a6c25118c','1600210492486-724fe5c67fb0'],
+ 'construction':['1504307651254-35680f356dfd','1503387762-592deb58ef4e'],
+ 'painting,wall':['1562259949-e8e7689d7828','1589939705384-5185137a7f0f'],
+ 'electrician':['1621905251189-08b45d6a269e','1581092160562-40aa08e78837'],
+ 'plumbing,pipe':['1585704032915-c3400ca199e7','1607472586893-edb57bdc0e39'],
+ 'roof':['1632759145351-1d592919f522','1564013799919-ab600027ffc6'],
+ 'building':['1486406146926-c627a92ad1ab','1545324418-cc1a3fa10c00']
+};
+const photo=(kw,w,h,n)=>{const p=POOL[kw]||HOUSES;return U(p[n%p.length])(w)};
+const IMG={hero:photo('mansion,house',1600,900,1),paint:photo('house',1000,800,0),contact:photo('livingroom',900,800,1)};
+document.querySelectorAll('img[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);
+// backup: if a link is blocked or broken, try a reliable backup photo, then a neutral placeholder
+document.addEventListener('error',e=>{
+ const i=e.target; if(i.tagName!=='IMG')return;
+ const n=(+i.dataset.f||0)+1; i.dataset.f=n;
+ if(n===1){ i.src= i.src.includes('pravatar')
+    ? 'https://ui-avatars.com/api/?background=b8860b&color=fff&size=150&name='+encodeURIComponent(i.alt)
+    : U(HOUSES[Math.floor(Math.random()*HOUSES.length)])(800); }
+ else if(n===2){ i.src='https://picsum.photos/seed/'+encodeURIComponent(i.alt||'home')+'/800/600'; }
+ else { i.style.opacity=0; }
+},true);
+
+function setTheme(t){t?document.documentElement.setAttribute('data-theme',t):document.documentElement.removeAttribute('data-theme')}
+
+/* ============ HOUSE MODELS ============ */
+const models=[
+ ['Royal Villa','villa','4 BHK',2800,4,'₹95 L','villa',101],['Skyline Modern','modern','3 BHK',2200,3,'₹78 L','modernhouse',102],
+ ['Heritage Cottage','cottage','2 BHK',1300,2,'₹38 L','cottage',103],['Twin Duplex','duplex','6 BHK',3200,6,'₹1.2 Cr','duplex',104],
+ ['Garden Villa','villa','4 BHK',3000,4,'₹1.05 Cr','mansion',105],['Glass Residence','modern','3 BHK',2500,3,'₹92 L','architecture',106]];
+let cur='all';
+const types=['all','villa','modern','cottage','duplex'];
+document.getElementById('pills').innerHTML=types.map(t=>`<button class="${t==cur?'on':''}" onclick="setType('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+function setType(t){cur=t;document.querySelectorAll('#pills button').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase()==t));renderM()}
+function renderM(bed=0){
+ document.getElementById('modelGrid').innerHTML=models.filter(m=>(cur=='all'||m[1]==cur)&&(!bed||m[4]>=bed)).map(m=>
+ `<div class="card"><div class="ph"><span class="badge">${m[2]}</span><img src="${photo(m[6],700,500,m[7])}" alt="${m[0]}" loading="lazy"></div>
+ <div class="cb"><h3>${m[0]}</h3><p>Includes interior, exterior, garden & wiring plan.</p>
+ <div class="specs"><span>📐 ${m[3]} sq ft</span><span>🛏 ${m[4]} Beds</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="price">${m[5]}</span><a href="#contact" class="btn" style="padding:8px 18px">Enquire</a></div></div></div>`).join('')||'<p style="grid-column:1/-1;text-align:center">No models match your search.</p>';
+}
+renderM();
+function heroSearch(){
+ const t=document.getElementById('hsType').value,b=+document.getElementById('hsBed').value,s=document.getElementById('hsSpec').value,c=document.getElementById('hsCity').value;
+ if(s||c){document.getElementById('sp').value=s;document.getElementById('q').value=c;renderB();document.getElementById('builders').scrollIntoView()}
+ else{cur=t;renderM(b);document.querySelectorAll('#pills button').forEach(x=>x.classList.toggle('on',x.textContent.toLowerCase()==t));document.getElementById('models').scrollIntoView()}
+}
+
+/* ============ SERVICES ============ */
+const svcs=[['Home Construction','Foundation to finishing with quality materials.','🏗️','construction',201],['Interior Design','Living rooms, bedrooms, modular kitchens.','🛋️','interior',202],
+['Exterior & Elevation','Facade, roofing, flooring and compound.','🏡','house,exterior',203],['Garden & Landscape','Lawns, plants, fountains and terraces.','🌳','garden',204],
+['Painting','Interior, exterior and texture finishes.','🎨','painting,wall',205],['Electrical Wiring','Safe concealed wiring, lighting and solar.','⚡','electrician',206],
+['Water Connection','Borewell, pipeline, tank and motor setup.','🚰','plumbing,pipe',207],['Plumbing & Bathroom','Fittings, drainage and waterproofing.','🔧','bathroom',208]];
+document.getElementById('svcGrid').innerHTML=svcs.map(s=>`<div class="card svc"><div class="ph"><img src="${photo(s[3],600,420,s[4])}" alt="${s[0]}" loading="lazy"><div class="ic">${s[2]}</div></div><div class="cb"><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
+
+/* ============ GALLERY ============ */
+const gal=[['livingroom','Living Room',301,600,420],['kitchen','Modular Kitchen',302,600,520],['garden','Landscaped Garden',303,600,380],['bedroom','Master Bedroom',304,600,500],
+['house,facade','Modern Facade',305,600,400],['bathroom','Luxury Bathroom',306,600,540],['swimmingpool','Pool Area',307,600,380],['staircase','Staircase Design',308,600,500],['terrace','Terrace Garden',309,600,420]];
+document.getElementById('gal').innerHTML=gal.map(g=>{const u=photo(g[0],g[3],g[4],g[2]);return `<figure onclick="lb('${photo(g[0],1400,900,g[2])}')"><img src="${u}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`}).join('');
+function lb(u){document.getElementById('lbi').src=u;document.getElementById('lb').style.display='grid'}
+
+/* ============ PAINT ============ */
+const cols=[['Warm Cream','#f4e3c1'],['Sky Blue','#a8d0f0'],['Mint Green','#b5e6c9'],['Soft Peach','#ffc9aa'],['Lavender','#d4bff5'],['Rose Pink','#f5a9c0'],['Sunshine','#ffe066'],['Sage','#9fbf99'],['Terracotta','#d9784f'],['Navy','#3d5a80'],['Stone Grey','#b8bfc7'],['Pure White','#ffffff']];
+document.getElementById('sw').innerHTML=cols.map(c=>`<button style="background:${c[1]}" title="${c[0]}" onclick="paintIt('${c[1]}','${c[0]}')"></button>`).join('');
+function paintIt(c,n){document.getElementById('tint').style.background=c;document.getElementById('cname').textContent=n}
+
+/* ============ CONSTRUCTORS ============ */
+const B=[['Sri Sai Constructions','Kadapa','Construction',4.8,15,12,'construction',401],['Elite Interiors','Hyderabad','Interior',4.7,9,32,'interior',402],
+['GreenLeaf Landscapes','Bengaluru','Garden',4.6,7,15,'garden',403],['ColorMagic Painters','Tirupati','Painting',4.5,11,45,'painting',404],
+['PowerLine Electricals','Kurnool','Wiring',4.9,13,52,'electrician',405],['AquaFlow Water Works','Nellore','Water',4.4,8,60,'pipe',406],
+['SkyTop Exteriors','Vijayawada','Exterior',4.6,10,18,'roof',407],['Urban Nest Interiors','Chennai','Interior',4.8,6,47,'livingroom',408],['New Era Builders','Anantapur','Construction',4.3,3,22,'building',409]];
+function renderB(){
+ const q=document.getElementById('q').value.toLowerCase(),sp=document.getElementById('sp').value,so=document.getElementById('so').value;
+ const l=B.filter(b=>(b[0]+b[1]).toLowerCase().includes(q)&&(!sp||b[2]==sp)).sort((a,b)=>so=='r'?b[3]-a[3]:b[4]-a[4]);
+ document.getElementById('bGrid').innerHTML=l.map(b=>`<div class="card bld"><div class="ph"><img src="${photo(b[6],600,400,b[7])}" alt="${b[0]} project" loading="lazy"></div>
+ <div class="who"><div class="av"><img src="https://i.pravatar.cc/150?img=${b[5]}" alt="${b[0]}"></div></div>
+ <div class="cb"><h3>${b[0]}</h3><p>📍 ${b[1]} · ${b[4]} years experience</p><div class="stars">${'★'.repeat(Math.round(b[3]))} <span style="color:var(--mut)">${b[3]}</span></div>
+ <span class="tag">${b[2]}</span><span class="tag">Verified</span><br><a href="#contact" class="btn" style="margin-top:14px;padding:9px 22px">Request Quote</a></div></div>`).join('')||'<p style="grid-column:1/-1;text-align:center">No constructors found.</p>';
+}
+renderB();
+
+/* ============ TESTIMONIALS ============ */
+const T=[['Ramesh Kumar','Our villa was finished on time and the interior looks stunning. Highly professional team.',11],['Lakshmi Devi','The wiring and water connection were done neatly with great after-sales support.',44],['Suresh Reddy','Found a reliable painter and gardener through this site within a day. Excellent!',13]];
+document.getElementById('tGrid').innerHTML=T.map(t=>`<div class="card"><div class="cb"><div class="stars">★★★★★</div><p>“${t[1]}”</p><div class="who"><div class="av"><img src="https://i.pravatar.cc/120?img=${t[2]}" alt="${t[0]}"></div><b>${t[0]}</b></div></div></div>`).join('');
+</script>
+</body>
+</html>
